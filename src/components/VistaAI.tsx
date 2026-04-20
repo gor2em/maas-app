@@ -126,10 +126,7 @@ export default function VistaAI() {
           },
           {
             role: 'user',
-            content: [
-              { type: 'image_url', image_url: { url: image.base64 } },
-              { type: 'text', text: prompt },
-            ],
+            content: `${prompt}\n\n![image](${image.base64})`,
           },
         ],
         onChunk: (chunk) => {

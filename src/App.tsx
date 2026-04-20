@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { MessageSquare, Code2, Moon, Sun } from 'lucide-react'
+import { type LucideIcon, MessageSquare, Code2, Moon, Sun } from 'lucide-react'
 import { useTheme } from './hooks/useTheme'
 import AetherChat from './components/AetherChat'
 import CodeLens from './components/CodeLens'
@@ -11,7 +11,7 @@ const TABS: Array<{
   id: Tab
   label: string
   sub: string
-  icon: React.ComponentType<{ size?: number; className?: string }>
+  icon: LucideIcon
 }> = [
   { id: 'chat', label: 'Sohbet', sub: 'Genel asistan', icon: MessageSquare },
   { id: 'code', label: 'Kod Analizi', sub: 'Kod editörü', icon: Code2 },
