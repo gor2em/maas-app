@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background-color: #2a2a2a;
+  }
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background-color: #3a3a3a;
+  }
+}
+
+/* ─── Pure-black dark mode: override Tailwind gray bg/border utilities ─── */
+/* Rules outside @layer have higher cascade priority than @layer utilities.  */
+.dark .dark\:bg-gray-950 { background-color: #000000; }
+.dark .dark\:bg-gray-900 { background-color: #0a0a0a; }
+.dark .dark\:bg-gray-900\/50 { background-color: rgb(10 10 10 / 0.5); }
+.dark .dark\:bg-gray-900\/60 { background-color: rgb(10 10 10 / 0.6); }
+.dark .dark\:bg-gray-800 { background-color: #141414; }
+.dark .dark\:bg-gray-700 { background-color: #1f1f1f; }
+.dark .dark\:bg-gray-600 { background-color: #2d2d2d; }
+.dark .dark\:bg-gray-500 { background-color: #404040; }
+.dark .dark\:border-gray-800 { border-color: #1c1c1c; }
+.dark .dark\:border-gray-700 { border-color: #282828; }
